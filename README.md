@@ -1,0 +1,134 @@
+# JVisualizer
+
+A Winamp-inspired music visualizer written in plain Java: Swing for graphics, `javax.sound` for audio, and no third-party dependencies. It shows whatever your PC is playing, so music from Spotify, YouTube or a game appears on screen live. It has 16 themes, from the classic Winamp spectrum to MilkDrop-style liquid feedback, AVS-style tunnels and analog VU meters.
+
+![Synthwave](docs/screenshots/13-synthwave.png)
+
+## Features
+
+- **16 visualizer themes**, switchable live, with optional auto-cycling
+- **System audio capture** on Windows (WASAPI loopback, called directly via Java 25's Foreign Function & Memory API). No "Stereo Mix" or drivers needed.
+- **Audio files** (WAV / AIFF / AU) via open dialog or drag & drop, **microphone / line-in**, and a **built-in demo synth**
+- **Real-time analysis**: 2048-point FFT, 64 log-spaced bands, automatic gain, and beat detection
+- **Visuals in sync with the sound**: analysis follows the audio line's actual playback position
+- Fullscreen, an on-screen info overlay, and a right-click menu
+
+## Requirements
+
+- **JDK 25** or newer
+- **Windows** for system audio capture. Everything else works on any OS; elsewhere, startup falls back to the demo synth.
+
+## Running
+
+```bash
+gradlew run                          # visualize whatever your PC is playing
+gradlew run --args="song.wav"        # play and visualize a file
+gradlew build                        # build the runnable jar
+java -jar build/libs/JVisualizer-1.0-SNAPSHOT.jar [song.wav]
+```
+
+System audio capture calls native Windows APIs, so the JVM needs `--enable-native-access=ALL-UNNAMED`. It's already set for `gradlew run` and in the jar manifest. If you launch from an IDE, add it to the run configuration's VM options.
+
+## Themes
+
+| | |
+|:---:|:---:|
+| ![Classic Spectrum](docs/screenshots/01-classic-spectrum.png) | ![Phosphor Scope](docs/screenshots/02-phosphor-scope.png) |
+| **1. Classic Spectrum**<br>Segmented green→red LED bars with falling peak caps, straight out of Winamp | **2. Phosphor Scope**<br>Oscilloscope that stays steady on screen, with glowing phosphor trails |
+| ![Liquid Flow](docs/screenshots/03-liquid-flow.png) | ![Hyperspace](docs/screenshots/04-hyperspace.png) |
+| **3. Liquid Flow**<br>MilkDrop-style feedback: each frame is zoomed, rotated and warped, with new random motion settings every few seconds | **4. Hyperspace**<br>AVS-style starfield; warp speed follows the bass, each star glows with its own frequency band |
+| ![Sunburst](docs/screenshots/05-sunburst.png) | ![Superscope Sphere](docs/screenshots/06-superscope-sphere.png) |
+| **5. Sunburst**<br>Radial mirrored spectrum around a beating core, smeared outward by a zoom trail | **6. Superscope Sphere**<br>A nod to AVS SuperScope: a rotating 3D sphere of points shaped by the spectrum |
+| ![Spectrogram Waterfall](docs/screenshots/07-spectrogram-waterfall.png) | ![Inferno](docs/screenshots/08-inferno.png) |
+| **7. Spectrogram Waterfall**<br>Scrolling log-frequency spectrogram with a live spectrum underneath | **8. Inferno**<br>Demoscene fire: bass burns in the centre, treble at the edges |
+| ![Plasma](docs/screenshots/09-plasma.png) | ![Tunnel](docs/screenshots/10-tunnel.png) |
+| **9. Plasma**<br>Classic sine plasma whose colours cycle faster with the bass | **10. Tunnel**<br>Texture tunnel; the bass sets your speed, the walls light up with the spectrum |
+| ![Kaleidoscope](docs/screenshots/11-kaleidoscope.png) | ![Ridgelines](docs/screenshots/12-ridgelines.png) |
+| **11. Kaleidoscope**<br>Spectrum and waveform mirrored 8-fold; beats drop glowing gems | **12. Ridgelines**<br>Stacked spectrum history, in the style of the classic pulsar plot |
+| ![Synthwave](docs/screenshots/13-synthwave.png) | ![Fireworks](docs/screenshots/14-fireworks.png) |
+| **13. Synthwave**<br>Striped retro sun and neon wireframe terrain built from scrolling spectrum history | **14. Fireworks**<br>Beats launch bursts; a spectral fountain sprays sparks from the bottom |
+| ![Analog VU Meters](docs/screenshots/15-analog-vu-meters.png) | ![Digital Rain](docs/screenshots/16-digital-rain.png) |
+| **15. Analog VU Meters**<br>Bass / mid / treble needles with spring-damped movement and clip LEDs | **16. Digital Rain**<br>Falling glyph columns; each column's speed follows its frequency band |
+
+*Screenshots show the built-in demo synth, rendered at 800×450.*
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| Right / Left | next / previous theme |
+| 1–9, 0 | jump to themes 1–10 (themes 11–16: arrows or the right-click menu) |
+| A | auto-cycle themes every 20 s |
+| S | system audio (what you hear) |
+| M | microphone / line-in |
+| D | built-in demo synth |
+| O, or drag & drop | open a WAV / AIFF / AU file |
+| Space | pause / resume |
+| F, Enter, double-click | toggle fullscreen |
+| Tab | pin / hide the info overlay |
+| H, F1 | help |
+| Right-click | menu with all themes and sources |
+| Esc | leave fullscreen / close help / quit |
+
+## Audio sources
+
+| Source | Notes |
+| --- | --- |
+| **System audio** (default) | WASAPI loopback of the default Windows output device. Follows the device if you switch outputs, for example when you plug in headphones. Shows nothing while nothing is playing. |
+| **Files** | WAV, AIFF and AU, played through your speakers and looped. MP3 would need an extra decoder library. |
+| **Microphone / line-in** | The default recording device. Automatic gain keeps quiet inputs visible. |
+| **Demo synth** | A small procedural techno loop with a breakdown every 16 bars. Useful for testing without any audio. |
+
+If a source fails to open, the app shows the reason on screen and falls back to the demo synth.
+
+## Project layout
+
+```
+src/main/java/org/example/
+├── Main.java                  entry point
+├── audio/
+│   ├── AudioSource.java       base class for sources (writes into a SampleBuffer)
+│   ├── LoopbackSource.java    Windows system audio via WASAPI + FFM API
+│   ├── FileSource.java        WAV / AIFF / AU playback
+│   ├── MicSource.java         microphone / line-in capture
+│   ├── DemoSource.java        procedural demo synth
+│   ├── PlaybackSource.java    shared playback logic (speaker output + position tracking)
+│   ├── SampleBuffer.java      thread-safe ring buffer indexed by frame number
+│   ├── FFT.java               radix-2 FFT
+│   ├── Analyzer.java          spectrum, bands, auto-gain, beat detection
+│   └── AudioFrame.java        per-frame analysis snapshot handed to themes
+└── viz/
+    ├── Visualizer.java        theme interface
+    ├── VisualizerPanel.java   frame loop, input, HUD, theme list
+    ├── Viz.java               drawing helpers (palettes, fades, resampling)
+    └── themes/                the 16 themes
+```
+
+## Writing a theme
+
+Implement `Visualizer` and add an instance to `VisualizerPanel.allThemes()`:
+
+```java
+public final class MyTheme implements Visualizer {
+    @Override public String name() { return "My Theme"; }
+
+    @Override
+    public void render(Graphics2D g, int w, int h, AudioFrame f) {
+        g.setColor(Color.BLACK);
+        g.fillRect(0, 0, w, h);
+        int r = (int) (Math.min(w, h) * 0.4 * f.bass);          // 0..1 bass level
+        g.setColor(Viz.hsb(f.time * 0.1, 0.8, 0.5 + f.beatPulse * 0.5));
+        g.fillOval(w / 2 - r, h / 2 - r, r * 2, r * 2);
+    }
+}
+```
+
+`AudioFrame` provides:
+- `wave`: the most recent 2048 samples
+- `bands`: 64 smoothed log-spaced levels; `band(u)` interpolates them
+- `spectrumAt(hz)`: the level at a given frequency
+- `bass`, `mid`, `treble`, `level`: summary levels
+- `beat` / `beatPulse`: true on a detected beat / a pulse that decays after it
+- `dt` and `time`: seconds since the last frame / since start
+
+Themes that use trails usually keep a `BufferedImage` and darken it each frame with `Viz.fade()`.
