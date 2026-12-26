@@ -23,11 +23,31 @@ A Winamp-inspired music visualizer written in plain Java: Swing for graphics, `j
 ```bash
 gradlew run                          # visualize whatever your PC is playing
 gradlew run --args="song.wav"        # play and visualize a file
-gradlew build                        # build the runnable jar
+gradlew build                        # build the jar, the .exe and the .msi installer
 java -jar build/libs/JVisualizer-1.0-SNAPSHOT.jar [song.wav]
 ```
 
-System audio capture calls native Windows APIs, so the JVM needs `--enable-native-access=ALL-UNNAMED`. It's already set for `gradlew run` and in the jar manifest. If you launch from an IDE, add it to the run configuration's VM options.
+System audio capture calls native Windows APIs, so the JVM needs `--enable-native-access=ALL-UNNAMED`. It's already set for `gradlew run`, in the jar manifest, and in the packaged `.exe`. If you launch from an IDE, add it to the run configuration's VM options.
+
+## Windows executable and installer
+
+On Windows, `gradlew build` also produces:
+
+| Output | What it is |
+| --- | --- |
+| `build/jpackage/JVisualizer/JVisualizer.exe` | Native launcher with a bundled, trimmed Java runtime (~76 MB folder). Needs no installed Java. Copy or zip the whole `JVisualizer` folder, because the exe needs its `app` and `runtime` subfolders. |
+| `build/jpackage/JVisualizer-1.0.0.msi` | Installer (~22 MB) that installs `JVisualizer.exe` to `Program Files\JVisualizer`. It lets you choose the folder, adds a Start-menu entry and an optional desktop shortcut, and appears in *Apps & features* for uninstalling. Newer MSIs upgrade older installs in place. |
+
+They can also be built on their own with `gradlew packageExe` or `gradlew packageMsi`.
+
+Both use `jpackage`, which ships with the JDK. The MSI also needs the **WiX Toolset** (v4 or later). If WiX is missing, the build skips the MSI with a warning that says how to install it:
+
+```bash
+dotnet tool install --global wix --version 5.0.2
+wix extension add --global WixToolset.Util.wixext/5.0.2 WixToolset.UI.wixext/5.0.2
+```
+
+The installer version comes from `appVersion` in `build.gradle.kts`; jpackage needs a numeric version such as `1.0.0`. Raise it for each release so the MSI upgrades existing installs. The app icon is `packaging/windows/JVisualizer.ico`.
 
 ## Themes
 

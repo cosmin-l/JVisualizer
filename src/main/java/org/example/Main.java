@@ -2,11 +2,16 @@ package org.example;
 
 import org.example.viz.VisualizerPanel;
 
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
+import java.awt.Image;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.File;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * JVisualizer - a Winamp-inspired audio visualizer.
@@ -25,6 +30,12 @@ public class Main {
                     System.exit(0);
                 }
             });
+            List<Image> icons = new ArrayList<>();
+            for (String res : new String[]{"/icon-64.png", "/icon-256.png"}) {
+                URL url = Main.class.getResource(res);
+                if (url != null) icons.add(new ImageIcon(url).getImage());
+            }
+            frame.setIconImages(icons);
             frame.setContentPane(panel);
             frame.pack();
             frame.setLocationRelativeTo(null);
