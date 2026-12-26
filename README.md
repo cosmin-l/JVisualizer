@@ -1,12 +1,12 @@
 # JVisualizer
 
-A Winamp-inspired music visualizer written in plain Java: Swing for graphics, `javax.sound` for audio, and no third-party dependencies. It shows whatever your PC is playing, so music from Spotify, YouTube or a game appears on screen live. It has 16 themes, from the classic Winamp spectrum to MilkDrop-style liquid feedback, AVS-style tunnels and analog VU meters.
+A Winamp-inspired music visualizer written in plain Java: Swing for graphics, `javax.sound` for audio, and no third-party dependencies. It shows whatever your PC is playing, so music from Spotify, YouTube or a game appears on screen live. It has 24 themes, from the classic Winamp spectrum to MilkDrop-style liquid feedback, AVS-style tunnels, northern lights and analog VU meters.
 
 ![Synthwave](docs/screenshots/13-synthwave.png)
 
 ## Features
 
-- **16 visualizer themes**, switchable live, with optional auto-cycling
+- **24 visualizer themes**, switchable live, with optional auto-cycling
 - **System audio capture** on Windows (WASAPI loopback, called directly via Java 25's Foreign Function & Memory API). No "Stereo Mix" or drivers needed.
 - **Audio files** (WAV / AIFF / AU) via open dialog or drag & drop, **microphone / line-in**, and a **built-in demo synth**
 - **Real-time analysis**: 2048-point FFT, 64 log-spaced bands, automatic gain, and beat detection
@@ -49,6 +49,14 @@ System audio capture calls native Windows APIs, so the JVM needs `--enable-nativ
 | **13. Synthwave**<br>Striped retro sun and neon wireframe terrain built from scrolling spectrum history | **14. Fireworks**<br>Beats launch bursts; a spectral fountain sprays sparks from the bottom |
 | ![Analog VU Meters](docs/screenshots/15-analog-vu-meters.png) | ![Digital Rain](docs/screenshots/16-digital-rain.png) |
 | **15. Analog VU Meters**<br>Bass / mid / treble needles with spring-damped movement and clip LEDs | **16. Digital Rain**<br>Falling glyph columns; each column's speed follows its frequency band |
+| ![Neon Mirror](docs/screenshots/17-neon-mirror.png) | ![Aurora](docs/screenshots/18-aurora.png) |
+| **17. Neon Mirror**<br>Modern rounded glowing bars with floating peak dots and a mirror reflection | **18. Aurora**<br>Northern-lights curtains whose height follows the spectrum, over a mountain skyline |
+| ![Ripple Pool](docs/screenshots/19-ripple-pool.png) | ![Lava Lamp](docs/screenshots/20-lava-lamp.png) |
+| **19. Ripple Pool**<br>Water simulation: beats drop stones, the treble makes it rain, and the tiled floor refracts | **20. Lava Lamp**<br>Seven metaballs drift and swell, each driven by its own slice of the spectrum |
+| ![Hex Pulse](docs/screenshots/21-hex-pulse.png) | ![Galaxy](docs/screenshots/22-galaxy.png) |
+| **21. Hex Pulse**<br>Honeycomb that lights from the centre (bass) out to the rim (treble); beats send shockwaves out | **22. Galaxy**<br>Tilted spiral galaxy; the bass sets the spin, stars glow with the band matching their distance from the core |
+| ![Radar](docs/screenshots/23-radar.png) | ![Vector Geodesic](docs/screenshots/24-vector-geodesic.png) |
+| **23. Radar**<br>Green CRT sweep that paints a polar spectrogram, bass at the centre and treble at the rim | **24. Vector Geodesic**<br>Glowing geodesic sphere whose vertices spike with the spectrum, inside a counter-rotating octahedron |
 
 *Screenshots show the built-in demo synth, rendered at 800×450.*
 
@@ -57,7 +65,8 @@ System audio capture calls native Windows APIs, so the JVM needs `--enable-nativ
 | Key | Action |
 | --- | --- |
 | Right / Left | next / previous theme |
-| 1–9, 0 | jump to themes 1–10 (themes 11–16: arrows or the right-click menu) |
+| 1–9, 0 | jump to themes 1–10 |
+| Shift + 1–9, 0 | jump to themes 11–20 (themes 21–24: arrows or the right-click menu) |
 | A | auto-cycle themes every 20 s |
 | S | system audio (what you hear) |
 | M | microphone / line-in |
@@ -101,7 +110,7 @@ src/main/java/org/example/
     ├── Visualizer.java        theme interface
     ├── VisualizerPanel.java   frame loop, input, HUD, theme list
     ├── Viz.java               drawing helpers (palettes, fades, resampling)
-    └── themes/                the 16 themes
+    └── themes/                the 24 themes
 ```
 
 ## Writing a theme

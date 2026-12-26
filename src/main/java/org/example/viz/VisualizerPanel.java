@@ -46,7 +46,9 @@ public final class VisualizerPanel extends JPanel {
         return List.of(new ClassicSpectrum(), new Oscilloscope(), new LiquidFlow(), new Hyperspace(),
                 new Sunburst(), new Superscope(), new Waterfall(), new Inferno(),
                 new Plasma(), new Tunnel(), new Kaleidoscope(), new Ridgelines(),
-                new Synthwave(), new Fireworks(), new VuMeters(), new MatrixRain());
+                new Synthwave(), new Fireworks(), new VuMeters(), new MatrixRain(),
+                new NeonMirror(), new Aurora(), new RipplePool(), new LavaLamp(),
+                new HexPulse(), new Galaxy(), new Radar(), new Wireframe());
     }
 
     private static final Color LCD = new Color(0, 230, 90);
@@ -54,6 +56,7 @@ public final class VisualizerPanel extends JPanel {
     private static final String[] HELP = {
             "Right / Left        switch theme",
             "1-9, 0              jump to theme 1-10",
+            "Shift + 1-9, 0      jump to theme 11-20",
             "A                   auto-cycle themes",
             "O / drag & drop     open WAV / AIFF / AU file",
             "S                   system audio (what you hear)",
@@ -194,8 +197,9 @@ public final class VisualizerPanel extends JPanel {
                         else { JFrame f = frame(); if (f != null) f.dispatchEvent(new java.awt.event.WindowEvent(f, java.awt.event.WindowEvent.WINDOW_CLOSING)); }
                     }
                     default -> {
-                        if (k >= KeyEvent.VK_1 && k <= KeyEvent.VK_9 && k - KeyEvent.VK_1 < themes.size()) selectTheme(k - KeyEvent.VK_1);
-                        else if (k == KeyEvent.VK_0 && themes.size() >= 10) selectTheme(9);
+                        int digit = k == KeyEvent.VK_0 ? 9 : (k >= KeyEvent.VK_1 && k <= KeyEvent.VK_9 ? k - KeyEvent.VK_1 : -1);
+                        int target = digit + (e.isShiftDown() ? 10 : 0);
+                        if (digit >= 0 && target < themes.size()) selectTheme(target);
                     }
                 }
             }
