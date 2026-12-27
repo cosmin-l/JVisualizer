@@ -1,12 +1,12 @@
 # JVisualizer
 
-A Winamp-inspired music visualizer written in plain Java: Swing for graphics, `javax.sound` for audio, and no third-party dependencies. It shows whatever your PC is playing, so music from Spotify, YouTube or a game appears on screen live. It has 24 themes, from the classic Winamp spectrum to MilkDrop-style liquid feedback, AVS-style tunnels, northern lights and analog VU meters.
+A Winamp-inspired music visualizer written in plain Java: Swing for graphics, `javax.sound` for audio, and no third-party dependencies. It shows whatever your PC is playing, so music from Spotify, YouTube or a game appears on screen live. It has 32 themes, from the classic Winamp spectrum to MilkDrop-style liquid feedback, AVS-style tunnels, northern lights and analog VU meters.
 
 ![Synthwave](docs/screenshots/13-synthwave.png)
 
 ## Features
 
-- **24 visualizer themes**, switchable live, with optional auto-cycling
+- **32 visualizer themes**, switchable live, with optional auto-cycling
 - **System audio capture** on Windows (WASAPI loopback, called directly via Java 25's Foreign Function & Memory API). No "Stereo Mix" or drivers needed.
 - **Audio files** (WAV / AIFF / AU) via open dialog or drag & drop, **microphone / line-in**, and a **built-in demo synth**
 - **Real-time analysis**: 2048-point FFT, 64 log-spaced bands, automatic gain, and beat detection
@@ -77,6 +77,14 @@ The installer version comes from `appVersion` in `build.gradle.kts`; jpackage ne
 | **21. Hex Pulse**<br>Honeycomb that lights from the centre (bass) out to the rim (treble); beats send shockwaves out | **22. Galaxy**<br>Tilted spiral galaxy; the bass sets the spin, stars glow with the band matching their distance from the core |
 | ![Radar](docs/screenshots/23-radar.png) | ![Vector Geodesic](docs/screenshots/24-vector-geodesic.png) |
 | **23. Radar**<br>Green CRT sweep that paints a polar spectrogram, bass at the centre and treble at the rim | **24. Vector Geodesic**<br>Glowing geodesic sphere whose vertices spike with the spectrum, inside a counter-rotating octahedron |
+| ![Geiss Haze](docs/screenshots/25-geiss-haze.png) | ![Dot Plane](docs/screenshots/26-dot-plane.png) |
+| **25. Geiss Haze**<br>A nod to the Geiss plug-in: the waveform melts through swirling warp maps and slowly morphing palettes | **26. Dot Plane**<br>A nod to AVS Dot Plane: a rotating sheet of dots with the spectrum rolling across it |
+| ![Dot Fountain](docs/screenshots/27-dot-fountain.png) | ![Bass Spin](docs/screenshots/28-bass-spin.png) |
+| **27. Dot Fountain**<br>A nod to AVS Dot Fountain: rings of dots thrown up by the spectrum, falling back around a spinning bowl | **28. Bass Spin**<br>A nod to AVS Bass Spin: two counter-rotating rotors sweep out glowing blades, driven by the low end |
+| ![Roto Zoomer](docs/screenshots/29-roto-zoomer.png) | ![Interference](docs/screenshots/30-interference.png) |
+| **29. Roto Zoomer**<br>A live spectrum tile, spun, zoomed and mirrored to infinity | **30. Interference**<br>Two drifting ring patterns beat against each other; beats split the RGB channels |
+| ![Julia Morph](docs/screenshots/31-julia-morph.png) | ![Texer Swarm](docs/screenshots/32-texer-swarm.png) |
+| **31. Julia Morph**<br>MilkDrop-style fractal: a Julia set pushed around by the music | **32. Texer Swarm**<br>A nod to AVS Texer: hundreds of additive glow sprites strung along a morphing 3D knot |
 
 *Screenshots show the built-in demo synth, rendered at 800×450.*
 
@@ -86,7 +94,8 @@ The installer version comes from `appVersion` in `build.gradle.kts`; jpackage ne
 | --- | --- |
 | Right / Left | next / previous theme |
 | 1–9, 0 | jump to themes 1–10 |
-| Shift + 1–9, 0 | jump to themes 11–20 (themes 21–24: arrows or the right-click menu) |
+| Shift + 1–9, 0 | jump to themes 11–20 |
+| Ctrl + 1–9, 0 | jump to themes 21–30 (themes 31–32: arrows or the right-click menu) |
 | A | auto-cycle themes every 20 s |
 | S | system audio (what you hear) |
 | M | microphone / line-in |
@@ -130,7 +139,7 @@ src/main/java/org/example/
     ├── Visualizer.java        theme interface
     ├── VisualizerPanel.java   frame loop, input, HUD, theme list
     ├── Viz.java               drawing helpers (palettes, fades, resampling)
-    └── themes/                the 24 themes
+    └── themes/                the 32 themes
 ```
 
 ## Writing a theme

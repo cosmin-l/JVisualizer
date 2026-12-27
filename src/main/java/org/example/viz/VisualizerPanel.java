@@ -48,7 +48,9 @@ public final class VisualizerPanel extends JPanel {
                 new Plasma(), new Tunnel(), new Kaleidoscope(), new Ridgelines(),
                 new Synthwave(), new Fireworks(), new VuMeters(), new MatrixRain(),
                 new NeonMirror(), new Aurora(), new RipplePool(), new LavaLamp(),
-                new HexPulse(), new Galaxy(), new Radar(), new Wireframe());
+                new HexPulse(), new Galaxy(), new Radar(), new Wireframe(),
+                new GeissHaze(), new DotPlane(), new DotFountain(), new BassSpin(),
+                new RotoZoomer(), new Interference(), new JuliaMorph(), new TexerSwarm());
     }
 
     private static final Color LCD = new Color(0, 230, 90);
@@ -57,6 +59,7 @@ public final class VisualizerPanel extends JPanel {
             "Right / Left        switch theme",
             "1-9, 0              jump to theme 1-10",
             "Shift + 1-9, 0      jump to theme 11-20",
+            "Ctrl + 1-9, 0       jump to theme 21-30",
             "A                   auto-cycle themes",
             "O / drag & drop     open WAV / AIFF / AU file",
             "S                   system audio (what you hear)",
@@ -198,7 +201,7 @@ public final class VisualizerPanel extends JPanel {
                     }
                     default -> {
                         int digit = k == KeyEvent.VK_0 ? 9 : (k >= KeyEvent.VK_1 && k <= KeyEvent.VK_9 ? k - KeyEvent.VK_1 : -1);
-                        int target = digit + (e.isShiftDown() ? 10 : 0);
+                        int target = digit + (e.isControlDown() ? 20 : e.isShiftDown() ? 10 : 0);
                         if (digit >= 0 && target < themes.size()) selectTheme(target);
                     }
                 }
